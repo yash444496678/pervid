@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Video Playlists</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-brand">
+            <img src="logo.png" alt="Logo" class="header-logo">
+            <h1>My Video Playlists</h1>
+        </div>
+        <button id="btn-new-playlist" title="Create new playlist">+ New Playlist</button>
+    </header>
+
+    <div class="app-container">
+        <aside id="sidebar">
+            <div id="playlist-list"></div>
+        </aside>
+
+        <main id="main-content">
+            <div id="player-section">
+                <div id="player-container">
+                    <div id="player-empty">
+                        <span>Select a video to play</span>
+                    </div>
+                    <video id="player" controls></video>
+                    <button id="btn-fullscreen" class="btn-fullscreen" title="Fullscreen">&#x26F6;</button>
+                </div>
+                <div id="now-playing"></div>
+            </div>
+
+            <div id="video-section">
+                <h2 id="playlist-title"></h2>
+                <div id="video-list"></div>
+                <div id="add-video-bar">
+                    <input type="file" id="video-file-input" accept="video/*" multiple>
+                    <label for="video-file-input" class="btn-file-label">Choose Videos</label>
+                </div>
+            </div>
+
+            <div id="empty-state">
+                <p>Create a playlist to get started!</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for creating playlist -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal">
+            <h3>Create New Playlist</h3>
+            <input type="text" id="playlist-name-input" placeholder="Playlist name..." maxlength="50">
+            <div class="modal-actions">
+                <button id="btn-modal-cancel" class="btn-secondary">Cancel</button>
+                <button id="btn-modal-create">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
